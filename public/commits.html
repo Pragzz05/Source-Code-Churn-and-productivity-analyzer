@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Commits Analysis - Source Code Churn Analyzer</title>
+  
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- FontAwesome 6 Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <!-- Custom Dark Theme Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div class="app-wrapper">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <a href="index.html" class="brand-logo">
+          <div class="brand-icon">
+            <i class="fas fa-chart-line"></i>
+          </div>
+          <div class="brand-text">
+            <h1>Code Churn</h1>
+            <span>Analytics Engine</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="sidebar-nav">
+        <div class="nav-category">Main Menu</div>
+        <div class="nav-item">
+          <a href="index.html" class="nav-link">
+            <i class="fas fa-layer-group"></i>
+            <span>Dashboard</span>
+          </a>
+        </div>
+        <div class="nav-item">
+          <a href="commits.html" class="nav-link active">
+            <i class="fas fa-code-commit"></i>
+            <span>Commits</span>
+          </a>
+        </div>
+        <div class="nav-item">
+          <a href="developers.html" class="nav-link">
+            <i class="fas fa-users-gear"></i>
+            <span>Developers</span>
+          </a>
+        </div>
+        <div class="nav-item">
+          <a href="files.html" class="nav-link">
+            <i class="fas fa-file-code"></i>
+            <span>Files & Hotspots</span>
+          </a>
+        </div>
+
+        <div class="nav-category">Documentation</div>
+        <div class="nav-item">
+          <a href="about.html" class="nav-link">
+            <i class="fas fa-circle-info"></i>
+            <span>About Project</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="server-badge">
+          <div class="pulse-dot"></div>
+          <span>Node.js Backend Online</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="main-content">
+      <!-- Top Navigation Bar -->
+      <header class="top-navbar">
+        <div class="d-flex align-items-center gap-3">
+          <button class="mobile-toggle-btn" id="sidebarToggle" aria-label="Toggle Navigation">
+            <i class="fas fa-bars"></i>
+          </button>
+          <div class="page-title">
+            <h2>Commit History & Code Churn Log</h2>
+            <p>Granular view of lines added, modified, and deleted per commit</p>
+          </div>
+        </div>
+
+        <div class="navbar-actions">
+          <button class="btn-primary-custom" data-bs-toggle="modal" data-bs-target="#addCommitModal">
+            <i class="fas fa-plus"></i>
+            <span>Add Commit</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Page Container -->
+      <main class="page-container">
+        
+        <!-- Search & Filter Card -->
+        <div class="glass-card mb-4">
+          <div class="row g-3 align-items-center justify-content-between">
+            <div class="col-md-6 col-lg-5">
+              <div class="search-input-group">
+                <i class="fas fa-search"></i>
+                <input type="text" id="commitSearchInput" class="search-input" placeholder="Search by Commit ID, Developer, or Message...">
+              </div>
+            </div>
+
+            <div class="col-md-6 col-lg-5 d-flex gap-3 justify-content-md-end align-items-center">
+              <div class="d-flex align-items-center gap-2">
+                <label for="devFilterSelect" style="font-size: 0.8rem; color: var(--text-muted); white-space: nowrap;">Author:</label>
+                <select id="devFilterSelect" class="select-filter">
+                  <option value="all">All Developers</option>
+                </select>
+              </div>
+
+              <span class="badge" id="commitCountDisplay" style="background: rgba(99, 102, 241, 0.15); color: #818cf8; padding: 0.6rem 0.9rem; font-size: 0.82rem;">
+                Loading commits...
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Commits Table Card -->
+        <div class="glass-card">
+          <div class="card-header-clean">
+            <h3><i class="fas fa-list-check text-primary"></i> Commit Activity Records</h3>
+            <span style="font-size: 0.8rem; color: var(--text-muted);">
+              Formula: <code>Total Churn = Added + Modified + Deleted</code>
+            </span>
+          </div>
+
+          <div class="custom-table-wrapper">
+            <table class="custom-table">
+              <thead>
+                <tr>
+                  <th>Commit ID</th>
+                  <th>Developer</th>
+                  <th>Timestamp</th>
+                  <th>Commit Message & Changed Files</th>
+                  <th>Lines Added</th>
+                  <th>Lines Modified</th>
+                  <th>Lines Deleted</th>
+                  <th>Total Churn</th>
+                </tr>
+              </thead>
+              <tbody id="commitsTableBody">
+                <tr>
+                  <td colspan="8" class="text-center py-5 text-muted">
+                    <i class="fas fa-spinner fa-spin me-2"></i> Loading commit records from database...
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Modal: Add New Commit -->
+  <div class="modal fade" id="addCommitModal" tabindex="-1" aria-labelledby="addCommitModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content modal-content-custom">
+        <div class="modal-header modal-header-custom">
+          <h5 class="modal-title font-weight-bold" id="addCommitModalLabel">
+            <i class="fas fa-code-commit text-primary me-2"></i>Record New Commit
+          </h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <form id="addCommitForm">
+          <div class="modal-body p-4">
+            <div class="mb-3">
+              <label class="form-label-custom">Developer Name *</label>
+              <input type="text" id="commitDev" class="form-control-custom" placeholder="e.g., Sarah Chen or Your Name" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label-custom">Commit Message *</label>
+              <input type="text" id="commitMsg" class="form-control-custom" placeholder="e.g., Implement rate limiting and security headers" required>
+            </div>
+            <div class="row g-2 mb-3">
+              <div class="col-4">
+                <label class="form-label-custom text-success">Added (+)</label>
+                <input type="number" id="commitAdded" class="form-control-custom" min="0" value="75" required>
+              </div>
+              <div class="col-4">
+                <label class="form-label-custom text-warning">Modified (~)</label>
+                <input type="number" id="commitModified" class="form-control-custom" min="0" value="30" required>
+              </div>
+              <div class="col-4">
+                <label class="form-label-custom text-danger">Deleted (-)</label>
+                <input type="number" id="commitDeleted" class="form-control-custom" min="0" value="10" required>
+              </div>
+            </div>
+            <div class="mb-3">
+              <label class="form-label-custom">Changed Files (Comma separated)</label>
+              <input type="text" id="commitFiles" class="form-control-custom" value="src/routes/api.js, server.js">
+            </div>
+            <div class="p-2 rounded" style="background: rgba(168, 85, 247, 0.1); border: 1px dashed rgba(168, 85, 247, 0.3); font-size: 0.8rem; color: #c084fc;">
+              <i class="fas fa-calculator me-1"></i> Churn will be automatically calculated and appended to <code>data/data.json</code>.
+            </div>
+          </div>
+          <div class="modal-footer p-3 border-top" style="border-color: var(--border-color) !important;">
+            <button type="button" class="btn-outline-custom" data-bs-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn-primary-custom">Save Commit</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/script.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      initCommits();
+    });
+  </script>
+</body>
+</html>

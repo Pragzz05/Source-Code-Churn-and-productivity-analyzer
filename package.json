@@ -1,0 +1,24 @@
+{
+  "name": "source-code-churn-analyzer",
+  "version": "1.0.0",
+  "description": "Source Code Churn and Productivity Analyzer - A web application to analyze software development activity and code churn",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "code-churn",
+    "productivity",
+    "software-engineering",
+    "metrics",
+    "dashboard",
+    "express"
+  ],
+  "author": "College Project Team",
+  "license": "MIT",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.19.2"
+  }
+}

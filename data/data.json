@@ -1,0 +1,523 @@
+{
+  "projectInfo": {
+    "name": "CloudCommerce Microservices Platform",
+    "repository": "enterprise-org/cloud-commerce-core",
+    "branch": "main",
+    "period": "Last 30 Days",
+    "lastAnalyzed": "2026-08-29T10:30:00Z"
+  },
+  "developers": [
+    {
+      "id": "dev-1",
+      "name": "Sarah Chen",
+      "email": "sarah.chen@techcorp.io",
+      "role": "Lead Backend Architect",
+      "avatarColor": "#6366f1",
+      "initials": "SC",
+      "joinedDate": "2024-03-15"
+    },
+    {
+      "id": "dev-2",
+      "name": "Alex Morgan",
+      "email": "alex.morgan@techcorp.io",
+      "role": "Senior Frontend Engineer",
+      "avatarColor": "#06b6d4",
+      "initials": "AM",
+      "joinedDate": "2024-06-01"
+    },
+    {
+      "id": "dev-3",
+      "name": "David Kim",
+      "email": "david.kim@techcorp.io",
+      "role": "Fullstack Developer",
+      "avatarColor": "#10b981",
+      "initials": "DK",
+      "joinedDate": "2024-09-10"
+    },
+    {
+      "id": "dev-4",
+      "name": "Priya Sharma",
+      "email": "priya.sharma@techcorp.io",
+      "role": "Security & DevOps Engineer",
+      "avatarColor": "#f59e0b",
+      "initials": "PS",
+      "joinedDate": "2025-01-20"
+    },
+    {
+      "id": "dev-5",
+      "name": "Elena Rostova",
+      "email": "elena.rostova@techcorp.io",
+      "role": "QA & Core Engine Engineer",
+      "avatarColor": "#ec4899",
+      "initials": "ER",
+      "joinedDate": "2025-04-05"
+    },
+    {
+      "id": "dev-1788000662327",
+      "name": "Viva Demo Tester",
+      "email": "viva.demo.tester@techcorp.io",
+      "role": "Software Engineer",
+      "avatarColor": "#8b5cf6",
+      "initials": "VD",
+      "joinedDate": "2026-08-29"
+    },
+    {
+      "id": "dev-1788087151060",
+      "name": "Sonal Ambhore",
+      "email": "sonal.ambhore@techcorp.io",
+      "role": "Software Engineer",
+      "avatarColor": "#10b981",
+      "initials": "SA",
+      "joinedDate": "2026-08-30"
+    },
+    {
+      "id": "dev-1788087343502",
+      "name": "Pragati Ghugal",
+      "email": "pragati.ghugal@techcorp.io",
+      "role": "Software Engineer",
+      "avatarColor": "#f59e0b",
+      "initials": "PG",
+      "joinedDate": "2026-08-30"
+    }
+  ],
+  "commits": [
+    {
+      "id": "ab5c017",
+      "developer": "Pragati Ghugal",
+      "date": "2026-08-30",
+      "time": "16:25",
+      "message": "Write a clear summary of the code change.",
+      "linesAdded": 100,
+      "linesModified": 25,
+      "linesDeleted": 10,
+      "totalChurn": 135,
+      "filesChanged": [
+        "src/controllers/auth.js",
+        "server.js"
+      ]
+    },
+    {
+      "id": "4b60db5",
+      "developer": "Sonal Ambhore",
+      "date": "2026-08-30",
+      "time": "16:22",
+      "message": "Write a clear summary of the code change.",
+      "linesAdded": 50,
+      "linesModified": 20,
+      "linesDeleted": 5,
+      "totalChurn": 75,
+      "filesChanged": [
+        "src/controllers/auth.js",
+        "tests/auth.test.js"
+      ]
+    },
+    {
+      "id": "bfe8e8a",
+      "developer": "Sonal Ambhore",
+      "date": "2026-08-30",
+      "time": "16:22",
+      "message": "Write a clear summary of the code change.",
+      "linesAdded": 50,
+      "linesModified": 20,
+      "linesDeleted": 5,
+      "totalChurn": 75,
+      "filesChanged": [
+        "src/controllers/auth.js",
+        "tests/auth.test.js"
+      ]
+    },
+    {
+      "id": "ec673bf",
+      "developer": "Viva Demo Tester",
+      "date": "2026-08-29",
+      "time": "16:21",
+      "message": "Implement performance telemetry",
+      "linesAdded": 40,
+      "linesModified": 15,
+      "linesDeleted": 5,
+      "totalChurn": 60,
+      "filesChanged": [
+        "src/telemetry.js"
+      ]
+    },
+    {
+      "id": "c7f1a92",
+      "developer": "Sarah Chen",
+      "date": "2026-08-28",
+      "time": "16:45",
+      "message": "Refactor payment processing pipeline and handle webhook timeouts",
+      "linesAdded": 340,
+      "linesModified": 185,
+      "linesDeleted": 95,
+      "totalChurn": 620,
+      "filesChanged": [
+        "src/services/paymentService.js",
+        "src/controllers/webhookController.js",
+        "config/paymentGateways.json"
+      ]
+    },
+    {
+      "id": "8d3e2b1",
+      "developer": "Alex Morgan",
+      "date": "2026-08-27",
+      "time": "14:20",
+      "message": "Implement responsive analytics dashboard with live KPI charts",
+      "linesAdded": 420,
+      "linesModified": 110,
+      "linesDeleted": 45,
+      "totalChurn": 575,
+      "filesChanged": [
+        "public/index.html",
+        "public/css/style.css",
+        "public/js/dashboard.js"
+      ]
+    },
+    {
+      "id": "4a9c8f0",
+      "developer": "David Kim",
+      "date": "2026-08-26",
+      "time": "11:15",
+      "message": "Add JWT refresh token rotation and session revocation endpoints",
+      "linesAdded": 210,
+      "linesModified": 95,
+      "linesDeleted": 30,
+      "totalChurn": 335,
+      "filesChanged": [
+        "src/controllers/authController.js",
+        "src/middlewares/authMiddleware.js",
+        "src/models/userModel.js"
+      ]
+    },
+    {
+      "id": "1e5b7d9",
+      "developer": "Priya Sharma",
+      "date": "2026-08-25",
+      "time": "17:30",
+      "message": "Upgrade Docker multi-stage build and optimize production bundle size",
+      "linesAdded": 85,
+      "linesModified": 140,
+      "linesDeleted": 190,
+      "totalChurn": 415,
+      "filesChanged": [
+        "Dockerfile",
+        "docker-compose.yml",
+        ".github/workflows/deploy.yml"
+      ]
+    },
+    {
+      "id": "9f2a4e8",
+      "developer": "Elena Rostova",
+      "date": "2026-08-24",
+      "time": "10:05",
+      "message": "Add end-to-end integration tests for order checkout workflow",
+      "linesAdded": 310,
+      "linesModified": 45,
+      "linesDeleted": 15,
+      "totalChurn": 370,
+      "filesChanged": [
+        "tests/checkout.test.js",
+        "tests/mocks/paymentMock.js"
+      ]
+    },
+    {
+      "id": "6b8d1c3",
+      "developer": "Sarah Chen",
+      "date": "2026-08-23",
+      "time": "15:10",
+      "message": "Optimize database indexing and cache frequently queried product catalog",
+      "linesAdded": 150,
+      "linesModified": 230,
+      "linesDeleted": 110,
+      "totalChurn": 490,
+      "filesChanged": [
+        "src/models/productModel.js",
+        "src/services/cacheService.js",
+        "config/database.js"
+      ]
+    },
+    {
+      "id": "3c7e9a5",
+      "developer": "Alex Morgan",
+      "date": "2026-08-21",
+      "time": "13:40",
+      "message": "Redesign developer contribution cards and fix dark mode contrast",
+      "linesAdded": 195,
+      "linesModified": 85,
+      "linesDeleted": 60,
+      "totalChurn": 340,
+      "filesChanged": [
+        "public/developers.html",
+        "public/css/style.css"
+      ]
+    },
+    {
+      "id": "2d6f8b4",
+      "developer": "David Kim",
+      "date": "2026-08-20",
+      "time": "09:50",
+      "message": "Implement search query debounce and server-side filtering logic",
+      "linesAdded": 165,
+      "linesModified": 70,
+      "linesDeleted": 25,
+      "totalChurn": 260,
+      "filesChanged": [
+        "src/routes/api.js",
+        "public/js/script.js"
+      ]
+    },
+    {
+      "id": "7a1b3c5",
+      "developer": "Priya Sharma",
+      "date": "2026-08-18",
+      "time": "16:15",
+      "message": "Add rate limiting middleware and sanitize incoming API payloads",
+      "linesAdded": 140,
+      "linesModified": 55,
+      "linesDeleted": 20,
+      "totalChurn": 215,
+      "filesChanged": [
+        "src/middlewares/rateLimiter.js",
+        "server.js"
+      ]
+    },
+    {
+      "id": "5e9a2f7",
+      "developer": "Elena Rostova",
+      "date": "2026-08-16",
+      "time": "14:00",
+      "message": "Fix race condition in inventory decrement and add unit test coverage",
+      "linesAdded": 125,
+      "linesModified": 115,
+      "linesDeleted": 40,
+      "totalChurn": 280,
+      "filesChanged": [
+        "src/services/inventoryService.js",
+        "tests/inventory.test.js"
+      ]
+    },
+    {
+      "id": "8c4d1e2",
+      "developer": "Sarah Chen",
+      "date": "2026-08-14",
+      "time": "11:30",
+      "message": "Migrate legacy REST endpoints to modular Express routers",
+      "linesAdded": 280,
+      "linesModified": 310,
+      "linesDeleted": 240,
+      "totalChurn": 830,
+      "filesChanged": [
+        "src/routes/api.js",
+        "src/routes/authRoutes.js",
+        "server.js"
+      ]
+    },
+    {
+      "id": "0b3f5a8",
+      "developer": "Alex Morgan",
+      "date": "2026-08-12",
+      "time": "17:05",
+      "message": "Add file churn risk badges and interactive sortable file table",
+      "linesAdded": 230,
+      "linesModified": 90,
+      "linesDeleted": 35,
+      "totalChurn": 355,
+      "filesChanged": [
+        "public/files.html",
+        "public/js/script.js",
+        "public/css/style.css"
+      ]
+    },
+    {
+      "id": "6a9e1d4",
+      "developer": "David Kim",
+      "date": "2026-08-10",
+      "time": "12:10",
+      "message": "Implement CSV export capability for commit history and churn metrics",
+      "linesAdded": 175,
+      "linesModified": 40,
+      "linesDeleted": 10,
+      "totalChurn": 225,
+      "filesChanged": [
+        "src/services/exportService.js",
+        "public/commits.html"
+      ]
+    },
+    {
+      "id": "4f8b2c9",
+      "developer": "Priya Sharma",
+      "date": "2026-08-07",
+      "time": "15:45",
+      "message": "Configure Content Security Policy (CSP) headers and audit NPM vulnerabilities",
+      "linesAdded": 90,
+      "linesModified": 65,
+      "linesDeleted": 80,
+      "totalChurn": 235,
+      "filesChanged": [
+        "server.js",
+        "package.json"
+      ]
+    },
+    {
+      "id": "3e7a9b1",
+      "developer": "Sarah Chen",
+      "date": "2026-08-04",
+      "time": "10:20",
+      "message": "Initial scaffold of core microservice routes and error handler middleware",
+      "linesAdded": 520,
+      "linesModified": 30,
+      "linesDeleted": 15,
+      "totalChurn": 565,
+      "filesChanged": [
+        "server.js",
+        "src/routes/api.js",
+        "src/middlewares/errorHandler.js"
+      ]
+    }
+  ],
+  "files": [
+    {
+      "id": "file-1",
+      "name": "src/routes/api.js",
+      "type": "javascript",
+      "linesAdded": 455,
+      "linesModified": 380,
+      "linesDeleted": 250,
+      "totalChurn": 1085,
+      "lastModified": "2026-08-26",
+      "changeCount": 4,
+      "highChurn": true
+    },
+    {
+      "id": "file-2",
+      "name": "server.js",
+      "type": "javascript",
+      "linesAdded": 610,
+      "linesModified": 365,
+      "linesDeleted": 260,
+      "totalChurn": 1235,
+      "lastModified": "2026-08-18",
+      "changeCount": 4,
+      "highChurn": true
+    },
+    {
+      "id": "file-3",
+      "name": "src/services/paymentService.js",
+      "type": "javascript",
+      "linesAdded": 340,
+      "linesModified": 185,
+      "linesDeleted": 95,
+      "totalChurn": 620,
+      "lastModified": "2026-08-28",
+      "changeCount": 2,
+      "highChurn": true
+    },
+    {
+      "id": "file-4",
+      "name": "public/css/style.css",
+      "type": "css",
+      "linesAdded": 615,
+      "linesModified": 195,
+      "linesDeleted": 105,
+      "totalChurn": 915,
+      "lastModified": "2026-08-27",
+      "changeCount": 3,
+      "highChurn": true
+    },
+    {
+      "id": "file-5",
+      "name": "src/controllers/authController.js",
+      "type": "javascript",
+      "linesAdded": 210,
+      "linesModified": 95,
+      "linesDeleted": 30,
+      "totalChurn": 335,
+      "lastModified": "2026-08-26",
+      "changeCount": 2,
+      "highChurn": false
+    },
+    {
+      "id": "file-6",
+      "name": "public/js/script.js",
+      "type": "javascript",
+      "linesAdded": 395,
+      "linesModified": 160,
+      "linesDeleted": 60,
+      "totalChurn": 615,
+      "lastModified": "2026-08-20",
+      "changeCount": 3,
+      "highChurn": true
+    },
+    {
+      "id": "file-7",
+      "name": "src/models/productModel.js",
+      "type": "javascript",
+      "linesAdded": 150,
+      "linesModified": 230,
+      "linesDeleted": 110,
+      "totalChurn": 490,
+      "lastModified": "2026-08-23",
+      "changeCount": 1,
+      "highChurn": false
+    },
+    {
+      "id": "file-8",
+      "name": "tests/checkout.test.js",
+      "type": "test",
+      "linesAdded": 310,
+      "linesModified": 45,
+      "linesDeleted": 15,
+      "totalChurn": 370,
+      "lastModified": "2026-08-24",
+      "changeCount": 1,
+      "highChurn": false
+    },
+    {
+      "id": "file-9",
+      "name": "Dockerfile",
+      "type": "docker",
+      "linesAdded": 85,
+      "linesModified": 140,
+      "linesDeleted": 190,
+      "totalChurn": 415,
+      "lastModified": "2026-08-25",
+      "changeCount": 1,
+      "highChurn": false
+    },
+    {
+      "id": "file-10",
+      "name": "config/database.js",
+      "type": "config",
+      "linesAdded": 90,
+      "linesModified": 40,
+      "linesDeleted": 15,
+      "totalChurn": 145,
+      "lastModified": "2026-08-23",
+      "changeCount": 1,
+      "highChurn": false
+    },
+    {
+      "id": "file-11",
+      "name": "src/services/inventoryService.js",
+      "type": "javascript",
+      "linesAdded": 125,
+      "linesModified": 115,
+      "linesDeleted": 40,
+      "totalChurn": 280,
+      "lastModified": "2026-08-16",
+      "changeCount": 1,
+      "highChurn": false
+    },
+    {
+      "id": "file-12",
+      "name": "package.json",
+      "type": "json",
+      "linesAdded": 90,
+      "linesModified": 65,
+      "linesDeleted": 80,
+      "totalChurn": 235,
+      "lastModified": "2026-08-07",
+      "changeCount": 1,
+      "highChurn": false
+    }
+  ]
+}

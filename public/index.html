@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - Source Code Churn and Productivity Analyzer</title>
+  
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- FontAwesome 6 Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <!-- Custom Dark Theme Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div class="app-wrapper">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <a href="index.html" class="brand-logo">
+          <div class="brand-icon">
+            <i class="fas fa-chart-line"></i>
+          </div>
+          <div class="brand-text">
+            <h1>Code Churn</h1>
+            <span>Analytics Engine</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="sidebar-nav">
+        <div class="nav-category">Main Menu</div>
+        <div class="nav-item">
+          <a href="index.html" class="nav-link active">
+            <i class="fas fa-layer-group"></i>
+            <span>Dashboard</span>
+          </a>
+        </div>
+        <div class="nav-item">
+          <a href="commits.html" class="nav-link">
+            <i class="fas fa-code-commit"></i>
+            <span>Commits</span>
+          </a>
+        </div>
+        <div class="nav-item">
+          <a href="developers.html" class="nav-link">
+            <i class="fas fa-users-gear"></i>
+            <span>Developers</span>
+          </a>
+        </div>
+        <div class="nav-item">
+          <a href="files.html" class="nav-link">
+            <i class="fas fa-file-code"></i>
+            <span>Files & Hotspots</span>
+          </a>
+        </div>
+
+        <div class="nav-category">Documentation</div>
+        <div class="nav-item">
+          <a href="about.html" class="nav-link">
+            <i class="fas fa-circle-info"></i>
+            <span>About Project</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="server-badge">
+          <div class="pulse-dot"></div>
+          <span>Node.js Backend Online</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="main-content">
+      <!-- Top Navigation Bar -->
+      <header class="top-navbar">
+        <div class="d-flex align-items-center gap-3">
+          <button class="mobile-toggle-btn" id="sidebarToggle" aria-label="Toggle Navigation">
+            <i class="fas fa-bars"></i>
+          </button>
+          <div class="page-title">
+            <h2>Engineering Productivity Dashboard</h2>
+            <p>Code Churn velocity, developer workload & refactoring insights</p>
+          </div>
+        </div>
+
+        <div class="navbar-actions">
+          <button class="btn-primary-custom" data-bs-toggle="modal" data-bs-target="#addCommitModal">
+            <i class="fas fa-plus"></i>
+            <span>New Commit</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Dashboard Body -->
+      <main class="page-container">
+        
+        <!-- Formula Explanation Card -->
+        <div class="formula-banner">
+          <div class="formula-text">
+            <span class="formula-tag"><i class="fas fa-calculator me-1"></i> Core Formula</span>
+            <div class="formula-math">
+              <span class="txt-churn">Total Code Churn</span> = 
+              <span class="txt-added">Lines Added (+)</span> + 
+              <span class="txt-mod">Lines Modified (~)</span> + 
+              <span class="txt-del">Lines Deleted (-)</span>
+            </div>
+          </div>
+          <a href="about.html" class="btn-outline-custom text-nowrap">
+            <i class="fas fa-book-open"></i> Learn Methodology
+          </a>
+        </div>
+
+        <!-- Metric Cards Row (6 Cards) -->
+        <div class="row g-3 mb-4">
+          <!-- 1. Total Commits -->
+          <div class="col-xl-2 col-md-4 col-sm-6">
+            <div class="glass-card metric-card">
+              <div class="metric-info">
+                <div class="metric-label">Total Commits</div>
+                <div class="metric-value" id="metricTotalCommits">--</div>
+                <div class="metric-sub"><i class="fas fa-history me-1 text-primary"></i> 30-Day Activity</div>
+              </div>
+              <div class="metric-icon-box metric-icon-commits">
+                <i class="fas fa-code-commit"></i>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. Lines Added -->
+          <div class="col-xl-2 col-md-4 col-sm-6">
+            <div class="glass-card metric-card">
+              <div class="metric-info">
+                <div class="metric-label">Lines Added</div>
+                <div class="metric-value" style="color: var(--color-added);" id="metricLinesAdded">--</div>
+                <div class="metric-sub"><i class="fas fa-plus-circle me-1 text-success"></i> New Logic</div>
+              </div>
+              <div class="metric-icon-box metric-icon-added">
+                <i class="fas fa-plus"></i>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. Lines Modified -->
+          <div class="col-xl-2 col-md-4 col-sm-6">
+            <div class="glass-card metric-card">
+              <div class="metric-info">
+                <div class="metric-label">Lines Modified</div>
+                <div class="metric-value" style="color: var(--color-modified);" id="metricLinesModified">--</div>
+                <div class="metric-sub"><i class="fas fa-pen me-1 text-warning"></i> Refactored</div>
+              </div>
+              <div class="metric-icon-box metric-icon-modified">
+                <i class="fas fa-pen-to-square"></i>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4. Lines Deleted -->
+          <div class="col-xl-2 col-md-4 col-sm-6">
+            <div class="glass-card metric-card">
+              <div class="metric-info">
+                <div class="metric-label">Lines Deleted</div>
+                <div class="metric-value" style="color: var(--color-deleted);" id="metricLinesDeleted">--</div>
+                <div class="metric-sub"><i class="fas fa-minus-circle me-1 text-danger"></i> Removed</div>
+              </div>
+              <div class="metric-icon-box metric-icon-deleted">
+                <i class="fas fa-trash-can"></i>
+              </div>
+            </div>
+          </div>
+
+          <!-- 5. Total Code Churn -->
+          <div class="col-xl-2 col-md-4 col-sm-6">
+            <div class="glass-card metric-card" style="border-color: rgba(168, 85, 247, 0.4);">
+              <div class="metric-info">
+                <div class="metric-label" style="color: #c084fc;">Total Churn</div>
+                <div class="metric-value" style="color: #d8b4fe;" id="metricTotalChurn">--</div>
+                <div class="metric-sub"><i class="fas fa-fire me-1 text-purple"></i> Total Volume</div>
+              </div>
+              <div class="metric-icon-box metric-icon-churn">
+                <i class="fas fa-sync-alt"></i>
+              </div>
+            </div>
+          </div>
+
+          <!-- 6. Active Developers -->
+          <div class="col-xl-2 col-md-4 col-sm-6">
+            <div class="glass-card metric-card">
+              <div class="metric-info">
+                <div class="metric-label">Active Devs</div>
+                <div class="metric-value" style="color: var(--color-cyan);" id="metricActiveDevs">--</div>
+                <div class="metric-sub"><i class="fas fa-user-check me-1 text-info"></i> Contributors</div>
+              </div>
+              <div class="metric-icon-box metric-icon-devs">
+                <i class="fas fa-users"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 Chart.js Charts Grid -->
+        <div class="row g-4 mb-4">
+          <!-- Chart 1: Code Churn Over Time -->
+          <div class="col-lg-8">
+            <div class="glass-card h-100">
+              <div class="card-header-clean">
+                <h3><i class="fas fa-chart-area text-purple" style="color: #a855f7;"></i> Code Churn Over Time</h3>
+                <span class="badge" style="background: rgba(168, 85, 247, 0.2); color: #c084fc;">Daily Churn Volume</span>
+              </div>
+              <div class="chart-wrapper">
+                <canvas id="churnTimeChart"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- Chart 2: Developer Contributions -->
+          <div class="col-lg-4">
+            <div class="glass-card h-100">
+              <div class="card-header-clean">
+                <h3><i class="fas fa-chart-pie text-cyan" style="color: #06b6d4;"></i> Developer Contributions</h3>
+                <span class="badge" style="background: rgba(6, 182, 212, 0.2); color: #67e8f9;">Churn Share</span>
+              </div>
+              <div class="chart-wrapper">
+                <canvas id="developerChart"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- Chart 3: Commit Activity -->
+          <div class="col-lg-6">
+            <div class="glass-card h-100">
+              <div class="card-header-clean">
+                <h3><i class="fas fa-chart-simple text-primary"></i> Commit Activity Frequency</h3>
+                <span class="badge" style="background: rgba(99, 102, 241, 0.2); color: #818cf8;">Commits per Date</span>
+              </div>
+              <div class="chart-wrapper">
+                <canvas id="commitActivityChart"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- Chart 4: Added vs Modified vs Deleted Lines -->
+          <div class="col-lg-6">
+            <div class="glass-card h-100">
+              <div class="card-header-clean">
+                <h3><i class="fas fa-layer-group text-success"></i> Added vs Modified vs Deleted Lines</h3>
+                <span class="badge" style="background: rgba(16, 185, 129, 0.2); color: #6ee7b7;">Composition</span>
+              </div>
+              <div class="chart-wrapper">
+                <canvas id="codeBreakdownChart"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lower Section: Recent Commits & Hotspots -->
+        <div class="row g-4">
+          <!-- Recent Commits Table -->
+          <div class="col-lg-8">
+            <div class="glass-card">
+              <div class="card-header-clean">
+                <h3><i class="fas fa-code-branch text-primary"></i> Recent Commit Activity</h3>
+                <a href="commits.html" class="btn-outline-custom" style="padding: 0.35rem 0.75rem; font-size: 0.78rem;">
+                  View All Commits <i class="fas fa-arrow-right ms-1"></i>
+                </a>
+              </div>
+              <div class="custom-table-wrapper">
+                <table class="custom-table">
+                  <thead>
+                    <tr>
+                      <th>Commit ID</th>
+                      <th>Developer</th>
+                      <th>Message</th>
+                      <th>Breakdown (+ / ~ / -)</th>
+                      <th>Total Churn</th>
+                    </tr>
+                  </thead>
+                  <tbody id="recentCommitsTableBody">
+                    <tr><td colspan="5" class="text-center py-4 text-muted"><i class="fas fa-spinner fa-spin me-2"></i> Loading metrics...</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hotspot Files Preview -->
+          <div class="col-lg-4">
+            <div class="glass-card">
+              <div class="card-header-clean">
+                <h3><i class="fas fa-fire text-danger"></i> High Churn Hotspots</h3>
+                <a href="files.html" class="btn-outline-custom" style="padding: 0.35rem 0.75rem; font-size: 0.78rem;">
+                  Files Analysis <i class="fas fa-arrow-right ms-1"></i>
+                </a>
+              </div>
+              <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 1rem;">
+                Files undergoing heavy modifications are at highest risk of introducing regression bugs.
+              </p>
+              <div id="hotspotFilesList">
+                <div class="text-muted text-center py-3"><i class="fas fa-spinner fa-spin me-2"></i> Loading hotspots...</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Modal: Add New Commit (For Live Viva Demo) -->
+  <div class="modal fade" id="addCommitModal" tabindex="-1" aria-labelledby="addCommitModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content modal-content-custom">
+        <div class="modal-header modal-header-custom">
+          <h5 class="modal-title font-weight-bold" id="addCommitModalLabel">
+            <i class="fas fa-code-commit text-primary me-2"></i>Record New Commit
+          </h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <form id="addCommitForm">
+          <div class="modal-body p-4">
+            <div class="mb-3">
+              <label class="form-label-custom">Developer Name *</label>
+              <input type="text" id="commitDev" class="form-control-custom" placeholder="e.g., Sarah Chen or Your Name" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label-custom">Commit Message *</label>
+              <input type="text" id="commitMsg" class="form-control-custom" placeholder="e.g., Fix session timeout bug in auth service" required>
+            </div>
+            <div class="row g-2 mb-3">
+              <div class="col-4">
+                <label class="form-label-custom text-success">Added (+)</label>
+                <input type="number" id="commitAdded" class="form-control-custom" min="0" value="50" required>
+              </div>
+              <div class="col-4">
+                <label class="form-label-custom text-warning">Modified (~)</label>
+                <input type="number" id="commitModified" class="form-control-custom" min="0" value="20" required>
+              </div>
+              <div class="col-4">
+                <label class="form-label-custom text-danger">Deleted (-)</label>
+                <input type="number" id="commitDeleted" class="form-control-custom" min="0" value="5" required>
+              </div>
+            </div>
+            <div class="mb-3">
+              <label class="form-label-custom">Changed Files (Comma separated)</label>
+              <input type="text" id="commitFiles" class="form-control-custom" value="src/controllers/auth.js, tests/auth.test.js">
+            </div>
+            <div class="p-2 rounded" style="background: rgba(168, 85, 247, 0.1); border: 1px dashed rgba(168, 85, 247, 0.3); font-size: 0.8rem; color: #c084fc;">
+              <i class="fas fa-info-circle me-1"></i> Total churn will automatically calculate as <strong>Added + Modified + Deleted</strong> and save to <code>data.json</code>.
+            </div>
+          </div>
+          <div class="modal-footer p-3 border-top" style="border-color: var(--border-color) !important;">
+            <button type="button" class="btn-outline-custom" data-bs-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn-primary-custom">Save Commit & Update Churn</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
+  <script src="js/script.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      initDashboard();
+      setupCommitModal(() => initDashboard());
+    });
+  </script>
+</body>
+</html>
